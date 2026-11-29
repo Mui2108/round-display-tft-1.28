@@ -1,0 +1,16 @@
+# Arduino build output
+/build/
+
+# Arduino IDE generated artifacts
+*.elf
+*.hex
+*.bin
+*.map
+*.eep
+
+# Editor and OS metadata
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
