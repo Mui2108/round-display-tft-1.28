@@ -14,3 +14,10 @@
 *.code-workspace
 .DS_Store
 Thumbs.db
+
+# Local design tools, notes, and previews
+/.agents/
+/.impeccable/
+/DESIGN.md
+/PRODUCT.md
+/work/
