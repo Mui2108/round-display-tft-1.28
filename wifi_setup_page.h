@@ -108,23 +108,87 @@ button:disabled{cursor:progress;opacity:.73}
 @media(min-width:1050px){main{width:min(100% - 3rem,88rem)}h1{font-size:2.55rem}.intro{font-size:1.06rem}.dial,.choice{width:min(100%,25.5rem)}.deck{padding:1.55rem 1.75rem 1.25rem}.key{font-size:.95rem}.primary{padding-inline:1.45rem}}
 @media(max-width:680px){.bar{width:calc(100% - 32px)}main{width:calc(100% - 1.5rem);padding-block-start:1.1rem}h1{font-size:1.78rem}.intro{margin-bottom:1rem}.deck{padding:.85rem}.slots{grid-template-columns:1fr;gap:.55rem}.slot{grid-template-columns:minmax(6.3rem,38%) minmax(0,1fr);align-items:center;justify-items:stretch;gap:.7rem;padding:.35rem 0}.slot+.slot{border-top:1px solid var(--line);padding-top:.8rem}.choice label{text-align:start}.dial{width:100%}.deck-footer{gap:.8rem}.primary{width:100%}.engine-readout{gap:4.6cqi}}
 @media(max-width:680px){.bar,nav{gap:8px}nav a{padding-inline:0;font-size:.875rem}.slot.enhanced{display:block}.screen-picker{grid-template-columns:minmax(5rem,38%) minmax(0,1fr);align-items:center;justify-items:stretch;text-align:start}.screen-caption{padding-inline:.3rem}.picker-head,.presets{padding:12px}.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preset .dial{width:min(100%,8rem)}}
+@font-face{font-family:MuiPlex;src:url('/setup-font.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{color-scheme:light;--page:#f5f5f1;--panel:#fcfcf9;--plate:#e8e9e3;--ink:#252720;--muted:#555a50;--line:#d5d7cd;--ui-accent:#933d2f;--critical:#9c3834;--dial:#fffefa;font-family:MuiPlex,system-ui,sans-serif;font-synthesis:none}
+:focus-visible{outline-color:var(--ui-accent)}
+body{accent-color:var(--ui-accent)}
+header .bar,main{width:min(calc(100% - 4rem),70rem)}
+header .bar{min-height:4rem}
+.wordmark{display:inline-flex;align-items:center;gap:.5rem;font:700 1.25rem/1 system-ui,sans-serif;letter-spacing:-.05em}
+.mark{font-size:.8rem;color:var(--ui-accent);letter-spacing:.1em}
+.setup-menu{position:relative}
+.setup-menu summary{display:flex;min-height:44px;align-items:center;padding:0 .75rem;border:1px solid var(--line);border-radius:8px;cursor:pointer;list-style:none}
+.setup-menu summary::-webkit-details-marker{display:none}
+.setup-menu nav{position:absolute;z-index:2;inset-inline-end:0;top:calc(100% + .5rem);width:12rem;display:block;padding:.25rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.setup-menu nav a{display:flex;min-height:44px;border:0;color:var(--ink);font-weight:400}
+.setup-menu nav a:hover{color:var(--ui-accent)}
+.setup-menu nav a+a{border-top:1px solid var(--line)}
+main{padding-block:2.25rem 2rem}
+h1{font-size:2.5rem;font-weight:400;letter-spacing:0}
+.intro{font-size:.95rem;margin-block-end:1.5rem}
+.deck{background:none;border:0;padding:0}
+.workspace{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(17rem,1fr);gap:1.25rem;align-items:start}
+.stage,.inspector{border:1px solid var(--line);border-radius:12px;min-width:0}
+.stage{background:var(--plate)}
+.stage-head,.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.875rem 1.25rem;font-size:.875rem}
+.stage-head h2{font-size:1rem;font-weight:400;margin:0}
+.stage-foot{border-top:1px solid var(--line);color:var(--muted)}
+.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:1rem 1.25rem}
+.slot{gap:.5rem}
+.slot:not(.enhanced) select{min-width:0}
+.screen-picker,.screen-picker:hover,.screen-picker:focus-visible{display:grid;grid-template-columns:1fr;justify-items:center;align-items:start;text-align:center;background:transparent;border-color:transparent;padding:4px 2px;gap:.5rem}
+.screen-picker:hover .screen-caption strong,.screen-picker[aria-pressed=true] .screen-caption strong{color:var(--ui-accent)}
+.screen-picker[aria-pressed=true]>.dial{outline:2px solid var(--ui-accent);outline-offset:3px}
+.screen-caption{padding:0;text-align:center}
+.screen-caption strong,.screen-caption span,label,button,.primary{font-weight:400}
+.screen-caption span{font-size:.75rem}
+.screen-caption .draft-state{color:var(--ui-accent);min-height:1.15em}
+.dial{--dial:#0d151d;--ink:#f2f8fc;--muted:#afbfcc;--line:#405364;--critical:#ff777f;color:var(--ink);font-family:system-ui,sans-serif}
+.inspector{background:var(--panel);padding:1.25rem}
+.inspector h2,.picker-head h2{font-size:1.4rem;margin:0;font-weight:400}
+.edit-caption,.save-note{font-size:.85rem;margin:.25rem 0 .75rem}
+.editor-tools{display:grid;gap:.5rem}
+.editor-tools select,.editor-tools button{min-height:44px}
+.editor-tools select{border-color:#888d81}
+.editor-tools select:hover,.editor-tools button:hover:enabled{border-color:var(--ui-accent)}
+.editor-tools button{justify-self:start}
+.editor-tools .speed-key{font-size:.8rem;margin:0}
+.deck-footer{padding-top:.875rem;margin-top:1.25rem}
+.deck-footer .save-note{margin:0}
+.primary,.primary:hover:enabled{color:#fffdfa;background:var(--ui-accent);white-space:normal}
+.secondary{border-color:var(--line)}
+.picker{width:min(calc(100% - 2rem),26rem);scroll-padding-top:.5rem}
+.picker::backdrop{background:#17191162}
+.picker .detail-preview{width:7rem;margin:1rem auto}
+.picker-body{padding:0 1.25rem 1.25rem}
+.picker-body .sheet-save{margin-top:1rem;width:100%}
+[hidden]{display:none!important}
+@media(max-width:760px){header .bar,main{width:calc(100% - 2rem)}main{padding-block:1.5rem}h1{font-size:1.95rem}.workspace{display:block}.inspector{display:none}.slots{gap:.5rem;padding:.75rem}.slot,.slot.enhanced{display:grid;grid-template-columns:1fr;border:0;padding:0;justify-items:center}.stage-head,.stage-foot{padding:.625rem .75rem}.screen-caption span:not(.draft-state){display:none}.dial{width:100%}.deck-footer{display:grid}.primary{width:100%}.picker{inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:90dvh;border-radius:16px 16px 0 0}.picker-body{padding-bottom:max(1rem,env(safe-area-inset-bottom))}.sheet-save{white-space:normal}}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="wordmark" href="/" aria-label="MUI หน้าตั้งค่า">MUI</a><nav aria-label="หน้าตั้งค่า"><a href="/" aria-current="page">หน้าปัด</a><a href="/alerts">แจ้งเตือน</a><a href="/wifi">Wi-Fi</a><a href="/bluetooth">Bluetooth</a></nav></div></header>
+<header><div class="bar"><a class="wordmark" href="/" aria-label="MUI หน้าตั้งค่า"><span class="mark" aria-hidden="true">○●○</span>MUI</a><details class="setup-menu"><summary>ตั้งค่าอื่น</summary><nav aria-label="ตั้งค่าอื่น"><a href="/wifi">Wi-Fi</a><a href="/bluetooth">Bluetooth</a><a href="/alerts">แจ้งเตือน</a></nav></details></div></header>
 <main id="gauges">
   <h1>ตั้งค่าหน้าปัด</h1>
   <p class="intro" id="guide">เลือกหน้าปัดให้แต่ละจอ ภาพด้านล่างใช้ค่าตัวอย่าง เมื่อบันทึกแล้ว MUI จะรีสตาร์ต</p>
   <p class="notice" role="alert">{{NOTICE}}</p>
   <form class="deck" method="post" action="/gauges" aria-label="หน้าปัดทั้งสามจอ">
+    <div class="workspace"><section class="stage" aria-labelledby="stage-title">
+    <div class="stage-head"><h2 id="stage-title">แผงหน้าปัด</h2><span>240 × 240 px ต่อจอ</span></div>
     <div class="slots">
       <div class="slot"><div class="dial" aria-hidden="true"></div><div class="choice"><label for="left">จอซ้าย</label><select id="left" name="left">{{LEFT}}</select></div></div>
       <div class="slot"><div class="dial" aria-hidden="true"></div><div class="choice"><label for="center">จอกลาง</label><select id="center" name="center">{{CENTER}}</select></div></div>
       <div class="slot"><div class="dial" aria-hidden="true"></div><div class="choice"><label for="right">จอขวา</label><select id="right" name="right">{{RIGHT}}</select></div></div>
     </div>
+    <div class="stage-foot"><span>ค่าบนหน้าปัดเป็นตัวอย่าง</span></div>
+    </section><aside class="inspector" id="desktop-inspector" aria-labelledby="inspector-title" hidden>
+      <h2 id="inspector-title">จอกลาง</h2><p class="edit-caption" id="inspector-status"></p>
+      <div class="editor-tools"><label for="desktop-preset">รูปแบบหน้าปัด</label><select id="desktop-preset"></select><p class="speed-key" id="desktop-speed"></p><button class="secondary" id="desktop-revert" type="button">คืนค่าจอนี้</button></div>
+    </aside></div>
     <div class="deck-footer">
       <ul class="key" aria-label="ความหมายของสีบนหน้าปัด"><li style="--swatch:var(--live)">ปกติ</li><li style="--swatch:var(--warn)">เตือน / กำลังเชื่อมต่อ</li><li style="--swatch:var(--critical)">วิกฤต</li><li style="--swatch:var(--unavailable)">ไม่มีข้อมูล / ออฟไลน์</li></ul>
-      <button class="primary" type="submit">บันทึกหน้าปัด</button>
+      <p class="save-note" id="save-note" role="status">การบันทึกจะรีสตาร์ต MUI</p>
+      <button class="primary" type="submit">บันทึกทั้งสามจอและรีสตาร์ต</button>
     </div>
   </form>
 </main>
@@ -133,7 +197,11 @@ button:disabled{cursor:progress;opacity:.73}
     <h2 id="picker-title">เลือกหน้าปัด</h2>
     <button class="secondary" id="picker-close" type="button">ปิด</button>
   </div>
-  <div class="presets" id="presets"></div>
+  <div class="picker-body">
+    <div class="dial detail-preview" id="detail-preview" aria-hidden="true"></div>
+    <div class="editor-tools"><label for="mobile-preset">รูปแบบหน้าปัด</label><select id="mobile-preset"></select><p class="speed-key" id="mobile-speed"></p><button class="secondary" id="mobile-revert" type="button">คืนค่าจอนี้</button></div>
+    <button class="primary sheet-save" id="mobile-save" type="button">บันทึกทั้งสามจอและรีสตาร์ต</button>
+  </div>
 </dialog>
 <script>
 const alertConfig = {{ALERT_CONFIG}};
@@ -248,61 +316,61 @@ function renderDial(dial, id, panel) {
   dial.innerHTML = content + (status ? '<span class="gauge-status" data-tone="' + statusTone + '">' + status + '</span>' : '');
 }
 const picker = document.getElementById('picker');
-const presets = document.getElementById('presets');
+const inspector = document.getElementById('desktop-inspector');
 const closePicker = document.getElementById('picker-close');
-let pickerTrigger;
+const form = document.querySelector('.deck');
+const mobile = matchMedia('(max-width:760px)');
+const fields = [...form.querySelectorAll('.choice select')];
+const initial = fields.map(select => select.value);
+const editors = ['desktop', 'mobile'].map(prefix => ({
+  select: document.getElementById(prefix + '-preset'),
+  revert: document.getElementById(prefix + '-revert'),
+  speed: document.getElementById(prefix + '-speed')
+}));
+const [warning, danger, descending] = alertConfig.rules.speed;
+const comparison = descending ? 'ไม่เกิน ' : 'ตั้งแต่ ';
+const speedHint = 'ความเร็ว (km/h) · เตือน ' + comparison + warning + ' · วิกฤต ' + comparison + danger;
+const screens = [];
+let active = 1;
+let editorSource;
 closePicker.addEventListener('click', () => picker.close());
 picker.addEventListener('close', () => {
-  if (picker.open) return;
-  presets.replaceChildren();
-  if (pickerTrigger) pickerTrigger.focus({preventScroll:true});
+  if (!picker.open && mobile.matches) screens[active].button?.focus({preventScroll:true});
 });
-function showPresets(select, button, position, update, panel) {
-  presets.replaceChildren();
-  pickerTrigger = button;
-  document.getElementById('picker-title').textContent = 'เลือกหน้าปัด · ' + position;
-  for (const group of select.querySelectorAll('optgroup')) {
-    const section = document.createElement('section');
-    const heading = document.createElement('h3');
-    const grid = document.createElement('div');
-    section.className = 'preset-group';
-    heading.textContent = group.label;
-    grid.className = 'preset-grid';
-    section.append(heading);
-    if (group === select.firstElementChild) {
-      const legend = document.createElement('p');
-      legend.className = 'speed-key';
-      const [warning, danger, descending] = alertConfig.rules.speed;
-      const direction = descending ? 'ไม่เกิน ' : 'ตั้งแต่ ';
-      legend.textContent = 'เกณฑ์ความเร็ว (km/h) · Warning ' + direction + warning +
-        ' · Danger ' + direction + danger;
-      section.append(legend);
+function syncEditor() {
+  const count = fields.filter((select, index) => select.value !== initial[index]).length;
+  document.getElementById('save-note').textContent = count ?
+    'ยังไม่บันทึก ' + count + ' จอ · การบันทึกจะรีสตาร์ต MUI' : 'การบันทึกจะรีสตาร์ต MUI';
+  screens.forEach(({button, dirty, position}, index) => {
+    const select = fields[index];
+    const pending = select.value !== initial[index];
+    if (button) {
+      button.setAttribute('aria-pressed', String(index === active));
+      button.setAttribute('aria-label', position + ' · ' + select.options[select.selectedIndex].textContent +
+        (pending ? ' · ยังไม่บันทึก' : ''));
     }
-    for (const option of group.querySelectorAll('option')) {
-      const preset = document.createElement('button');
-      const active = option.value === select.value;
-      preset.type = 'button';
-      preset.className = 'preset';
-      preset.setAttribute('aria-pressed', String(active));
-      preset.innerHTML = '<span class="dial" aria-hidden="true"></span><span></span><small aria-hidden="true"></small>';
-      preset.children[1].textContent = option.textContent;
-      preset.children[2].textContent = active ? 'ใช้กับจอนี้' : '';
-      renderDial(preset.firstElementChild, option.value, panel);
-      preset.addEventListener('click', () => {
-        select.value = option.value;
-        update();
-        picker.close();
-      });
-      grid.append(preset);
-    }
-    section.append(grid);
-    presets.append(section);
+    dirty.textContent = pending ? 'ยังไม่บันทึก' : '';
+  });
+  if (inspector.hidden) return;
+  const source = fields[active];
+  const changed = source.value !== initial[active];
+  document.getElementById('inspector-title').textContent = screens[active].position;
+  document.getElementById('picker-title').textContent = screens[active].position;
+  document.getElementById('inspector-status').textContent = changed ? 'ยังไม่บันทึก' : 'ค่าที่เปิดจากเครื่อง';
+  const showsSpeed = previews[source.value]?.some(reading => Array.isArray(reading) && reading[0] === 'speed');
+  for (const {select, revert, speed} of editors) {
+    if (editorSource !== source) select.replaceChildren(...Array.from(source.children, item => item.cloneNode(true)));
+    select.value = source.value;
+    revert.disabled = !changed;
+    speed.hidden = !showsSpeed;
+    speed.textContent = speedHint;
   }
-  picker.showModal();
-  picker.scrollTop = 0;
-  closePicker.focus({preventScroll:true});
+  editorSource = source;
+  if (picker.open) {
+    renderDial(document.getElementById('detail-preview'), source.value, alertConfig.panels[active]);
+  }
 }
-for (const [index, select] of [...document.querySelectorAll('.choice select')].entries()) {
+for (const [index, select] of fields.entries()) {
   const slot = select.closest('.slot');
   const dial = slot.querySelector('.dial');
   const choice = select.closest('.choice');
@@ -310,33 +378,72 @@ for (const [index, select] of [...document.querySelectorAll('.choice select')].e
   const panel = alertConfig.panels[index];
   const button = document.createElement('button');
   const name = document.createElement('span');
+  const dirty = document.createElement('span');
+  dirty.className = 'draft-state';
   const render = () => {
     renderDial(dial, select.value, panel);
     name.textContent = select.options[select.selectedIndex].textContent;
   };
+  const screen = {button: null, position, dirty, render};
+  screens.push(screen);
+  select.addEventListener('change', () => { render(); syncEditor(); });
   if (typeof picker.showModal === 'function') {
     const caption = document.createElement('span');
     const label = document.createElement('strong');
     button.type = 'button';
     button.className = 'screen-picker';
-    button.setAttribute('aria-haspopup', 'dialog');
     caption.className = 'screen-caption';
     label.textContent = position;
-    caption.append(label, name);
+    caption.append(label, name, dirty);
     button.append(dial, caption);
     slot.append(button);
     slot.classList.add('enhanced');
     choice.hidden = true;
-    button.addEventListener('click', () => showPresets(select, button, position, render, panel));
-  } else {
-    select.addEventListener('change', render);
+    screen.button = button;
+    button.addEventListener('click', () => {
+      active = index;
+      syncEditor();
+      if (mobile.matches) {
+        picker.showModal();
+        picker.scrollTop = 0;
+        syncEditor();
+      }
+    });
   }
-  addEventListener('pageshow', render);
   render();
 }
 if (typeof picker.showModal === 'function') {
-  document.getElementById('guide').textContent = 'แตะจอที่ต้องการเปลี่ยน แล้วเลือกหน้าปัดจากตัวอย่าง เมื่อบันทึกแล้ว MUI จะรีสตาร์ต';
+  inspector.hidden = false;
+  for (const {select, revert} of editors) {
+    select.addEventListener('change', () => {
+      fields[active].value = select.value;
+      screens[active].render();
+      syncEditor();
+    });
+    revert.addEventListener('click', () => {
+      fields[active].value = initial[active];
+      screens[active].render();
+      syncEditor();
+      select.focus();
+    });
+  }
+  document.getElementById('mobile-save').addEventListener('click', () => {
+    picker.close();
+    form.querySelector('button[type="submit"]').click();
+  });
+  const syncViewport = () => {
+    if (!mobile.matches && picker.open) picker.close();
+    for (const {button} of screens) {
+      if (mobile.matches) button.setAttribute('aria-haspopup', 'dialog');
+      else button.removeAttribute('aria-haspopup');
+    }
+  };
+  if (mobile.addEventListener) mobile.addEventListener('change', syncViewport);
+  else mobile.addListener(syncViewport);
+  syncViewport();
 }
+addEventListener('pageshow', () => { screens.forEach(screen => screen.render()); syncEditor(); });
+syncEditor();
 function openLegacyNetworkLink() {
   if (location.hash === '#network') location.replace('/wifi');
 }

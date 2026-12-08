@@ -10,6 +10,7 @@
 #include "alert_settings.h"
 #include "alert_setup_page.h"
 #include "bluetooth_setup.h"
+#include "setup_font.h"
 #include "wifi_off_icon.h"
 #include "wifi_setup_page.h"
 
@@ -609,6 +610,8 @@ void startWiFiSetupPortal()
   WiFi.softAP("MUI-Setup");
   setupServer.on("/", HTTP_GET, []()
                  { sendSetupPage(200, "", gaugeLayout); });
+  setupServer.on("/setup-font.woff2", HTTP_GET, []()
+                 { setupServer.send_P(200, "font/woff2", reinterpret_cast<const char *>(MUI_SETUP_FONT), sizeof(MUI_SETUP_FONT)); });
   setupServer.on("/wifi", HTTP_GET, []()
                  { sendWiFiSetupPage(200, "", "", InvalidWiFiField::None); });
   setupServer.on("/alerts", HTTP_GET, []()
